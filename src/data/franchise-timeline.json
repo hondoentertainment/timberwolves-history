@@ -2,10 +2,15 @@
   "attribution": "Franchise milestones for navigation and context. Dates are calendar or season labels as noted; verify before citing academically.",
   "events": [
     {
-      "dateLabel": "1989",
-      "occursOn": "1989-04-22",
+      "dateLabel": "1987",
+      "occursOn": "1987-04-22",
       "headline": "Expansion birth",
-      "body": "The NBA awards Minnesota a franchise; the Timberwolves begin play for the 1989–90 season, initially sharing the Hubert H. Humphrey Metrodome."
+      "body": "The NBA awards Minnesota a franchise. The Timberwolves begin play in the 1989–90 season at the Hubert H. Humphrey Metrodome."
+    },
+    {
+      "dateLabel": "1990",
+      "headline": "Target Center home",
+      "body": "The club moves into its new downtown Minneapolis arena for its second season, after one year in the Metrodome."
     },
     {
       "dateLabel": "1995",
@@ -14,16 +19,10 @@
       "body": "The Wolves draft Kevin Garnett fifth overall straight out of Farragut Academy, setting the identity of the franchise for the next decade-plus."
     },
     {
-      "dateLabel": "2000",
-      "occursOn": "2000-10-07",
-      "headline": "Target Center home",
-      "body": "The club’s downtown Minneapolis arena becomes the long-term home after early seasons in the Metrodome."
-    },
-    {
       "dateLabel": "2004",
-      "occursOn": "2004-05-30",
+      "occursOn": "2004-05-19",
       "headline": "Western Conference finals",
-      "body": "Flip Saunders guides Minnesota to the West’s top seed; Garnett wins MVP and the Wolves reach their only conference finals to date."
+      "body": "Flip Saunders guides Minnesota to the West’s top seed and Garnett wins MVP. A Game 7 win over Sacramento sends the Wolves to their first conference finals."
     },
     {
       "dateLabel": "2007",
@@ -41,19 +40,36 @@
       "dateLabel": "2018",
       "occursOn": "2018-04-21",
       "headline": "Playoff drought ends",
-      "body": "After 14 seasons without the postseason, the Wolves break through under Tom Thibodeau and Jimmy Butler—then quickly face roster drama."
+      "body": "A final-night win over Denver clinches the first playoff berth since 2004 under Tom Thibodeau and Jimmy Butler. The first postseason win in 14 years follows on April 21 against Houston."
     },
     {
-      "dateLabel": "2020",
-      "occursOn": "2020-02-23",
+      "dateLabel": "2021",
+      "occursOn": "2021-02-22",
       "headline": "Chris Finch era begins",
       "body": "Finch takes over midstream and becomes the stabilizing coaching voice into Minnesota’s modern competitive window."
     },
     {
       "dateLabel": "2024",
-      "occursOn": "2024-05-24",
+      "occursOn": "2024-05-19",
       "headline": "Western Conference finals return",
-      "body": "Anthony Edwards and company push deep in the playoffs, giving the franchise its first conference finals trip since 2004."
+      "body": "A Game 7 comeback in Denver gives Anthony Edwards and company the franchise’s first conference finals trip since 2004."
+    },
+    {
+      "dateLabel": "2025",
+      "headline": "Back-to-back conference finals",
+      "body": "Minnesota returns to the West finals for a second straight spring, a franchise first, and loses to Oklahoma City."
+    },
+    {
+      "dateLabel": "2025",
+      "occursOn": "2025-06-24",
+      "headline": "Ownership changes hands",
+      "body": "The NBA approves the transfer from Glen Taylor to Marc Lore and Alex Rodriguez."
+    },
+    {
+      "dateLabel": "2026",
+      "occursOn": "2026-07-10",
+      "headline": "LaMelo Ball trade",
+      "body": "A four-team deal brings LaMelo Ball to Minnesota and sends out Julius Randle and Naz Reid."
     }
   ]
 }

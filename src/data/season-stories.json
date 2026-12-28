@@ -29,9 +29,16 @@
       "blurb": "Kevin Garnett arrives straight from high school; the franchise’s emotional center of gravity shifts overnight toward a teenager with impossible motor.",
       "updated": "2026-04-24",
       "graph": {
-        "playerIds": [708],
-        "eraSlugs": ["garnett"],
-        "themes": ["preps-to-pros", "draft-lottery"]
+        "playerIds": [
+          708
+        ],
+        "eraSlugs": [
+          "garnett"
+        ],
+        "themes": [
+          "preps-to-pros",
+          "draft-lottery"
+        ]
       },
       "graphPlayerLabels": {
         "708": "Kevin Garnett"
@@ -69,10 +76,19 @@
       "blurb": "The breakthrough year: Kevin Garnett’s MVP season powered Minnesota to the West’s top seed and the franchise’s only Western Conference finals trip—still the emotional high-water mark for a generation of fans.",
       "updated": "2026-04-24",
       "graph": {
-        "playerIds": [708],
-        "eraSlugs": ["garnett"],
-        "themes": ["western-conference-finals", "mvp-season"],
-        "gameIds": ["2003-04"]
+        "playerIds": [
+          708
+        ],
+        "eraSlugs": [
+          "garnett"
+        ],
+        "themes": [
+          "western-conference-finals",
+          "mvp-season"
+        ],
+        "gameIds": [
+          "2003-04"
+        ]
       },
       "graphPlayerLabels": {
         "708": "Kevin Garnett"
@@ -94,8 +110,13 @@
       "blurb": "The first post-Garnett season: a roster learning new roles while the league quietly stopped treating Minnesota as a nightly headline.",
       "updated": "2026-04-24",
       "graph": {
-        "eraSlugs": ["post-kg-rebuild"],
-        "themes": ["kg-trade-fallout", "rebuild-anchor"]
+        "eraSlugs": [
+          "post-kg-rebuild"
+        ],
+        "themes": [
+          "kg-trade-fallout",
+          "rebuild-anchor"
+        ]
       }
     },
     "2008-09": {
@@ -130,9 +151,16 @@
       "blurb": "Karl-Anthony Towns debuts as the No. 1 pick—a scoring big who immediately shifted how Wolves fans imagined spacing and late-game offense.",
       "updated": "2026-04-24",
       "graph": {
-        "playerIds": [1626157],
-        "eraSlugs": ["post-kg-rebuild"],
-        "themes": ["number-one-pick", "modern-spacing-big"]
+        "playerIds": [
+          1626157
+        ],
+        "eraSlugs": [
+          "post-kg-rebuild"
+        ],
+        "themes": [
+          "number-one-pick",
+          "modern-spacing-big"
+        ]
       },
       "graphPlayerLabels": {
         "1626157": "Karl-Anthony Towns"
@@ -146,10 +174,19 @@
       "blurb": "The 14-year playoff drought ended with Jimmy Butler and a rugged identity under Tom Thibodeau—a cathartic return to the postseason after years of near-misses and lottery heartbreak.",
       "updated": "2026-04-24",
       "graph": {
-        "playerIds": [202710],
-        "eraSlugs": ["butler-era"],
-        "themes": ["playoff-return", "high-stakes-culture"],
-        "gameIds": ["2017-18"]
+        "playerIds": [
+          202710
+        ],
+        "eraSlugs": [
+          "butler-era"
+        ],
+        "themes": [
+          "playoff-return",
+          "high-stakes-culture"
+        ],
+        "gameIds": [
+          "2017-18"
+        ]
       },
       "graphPlayerLabels": {
         "202710": "Jimmy Butler"
@@ -184,8 +221,12 @@
       "updated": "2026-04-24"
     },
     "2025-26": {
-      "blurb": "The current-season chapter—still writing itself on the floor. Use NBA.com-backed tables on this site for live numbers; this blurb will be revised as the arc becomes clearer.",
-      "updated": "2026-04-24"
+      "blurb": "A 49-33 sixth seed knocked out Denver in six games, then lost to San Antonio in six in the conference semifinals. Anthony Edwards and Donte DiVincenzo were both hurt during the Denver series. At the February deadline Minnesota traded Rob Dillingham and Leonard Miller to Chicago for Ayo Dosunmu.",
+      "updated": "2026-12-28"
+    },
+    "2026-27": {
+      "blurb": "The summer remade the team: LaMelo Ball arrived from Charlotte in a four-team trade that sent out Julius Randle and Naz Reid, and Jonathan Kuminga signed in September. Edwards had a right knee procedure after four games, and Minnesota still opened 21-11. Kevin Garnett’s No. 21 is due to be retired on February 28, 2027. This season is still being played.",
+      "updated": "2026-12-28"
     }
   }
 }

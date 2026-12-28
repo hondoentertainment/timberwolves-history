@@ -68,7 +68,8 @@ export function buildRecordBook(
       .sort((a, b) => b.wins - a.wins || (b.winPct ?? 0) - (a.winPct ?? 0) || compareSeasonDesc(a, b))
       .slice(0, limit),
     bestWinPct: [...seasonRecords]
-      .filter((s) => s.winPct !== null)
+      // A live season in progress has too few games to rank; the shortest full season was 50.
+      .filter((s) => s.winPct !== null && s.wins + s.losses >= 50)
       .sort((a, b) => (b.winPct ?? 0) - (a.winPct ?? 0) || b.wins - a.wins || compareSeasonDesc(a, b))
       .slice(0, limit),
     mostPlayoffWins: [...playoffSeasons]

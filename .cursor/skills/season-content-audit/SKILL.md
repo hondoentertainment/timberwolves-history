@@ -11,7 +11,7 @@ description: >-
 
 ## What “content per season” means here
 
-1. **Required:** Every canonical franchise season slug from `getWolvesSeasonIds()` must have a non-empty `blurb` in `src/data/season-stories.json`. Season pages render this via `SeasonStoryBlurb` when present; missing keys omit the block and fail CI tests.
+1. **Required:** Every completed franchise season from `getRequiredSeasonIds()` must have a non-empty `blurb` in `src/data/season-stories.json`. Season pages render this via `SeasonStoryBlurb` when present; missing keys omit the block and fail CI tests.
 2. **Optional (curated):** `src/data/draft-picks-by-season.json` and `src/data/transactions-by-season.json` may only cover some years. Gaps are expected until HIST-003/HIST-004 work fills them.
 
 ## How to audit
@@ -32,4 +32,8 @@ description: >-
 
 ## When a new NBA year starts
 
-`getWolvesSeasonIds()` grows by one slug. Add a new `stories` object for that season in `season-stories.json` (placeholder blurb is fine until the arc is clear), then re-run `npm run audit:seasons`.
+`getWolvesSeasonIds()` grows by one slug in October. The build does not fail for a season in progress; `npm run audit:seasons` reports what it still lacks. To bring the site up to date:
+
+1. Move the finished season into `franchise-seasons.json` (record, playoff record, ranks) and add its totals to the coach's tenure in `wolves-coaches.json`.
+2. Set `current-season.json` to the new season with an `asOf` date.
+3. Add the new season's `stories`, draft and transaction entries, and its players in `all-time-players.json`.

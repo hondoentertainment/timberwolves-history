@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { ChipLink, EmptyState, SurfaceCard } from "@/components/PremiumUX";
 import { StatTable } from "@/components/StatTable";
 import { coachCoversSeason, coachNamesForSeason, getAllCoaches, getCoachById } from "@/lib/coaches";
+import { formatAsOf, getCurrentSeasonSnapshot } from "@/lib/current-season";
 import { getAllEras, getEraBySlug } from "@/lib/eras";
 import { collectThemeFacetsForSeasons, seasonLabelMatchesThemeParam } from "@/lib/season-theme-facets";
 import { getFranchiseSeasonsOrEmpty } from "@/lib/nba/queries";
@@ -94,6 +95,10 @@ export default async function SeasonsPage({ searchParams }: PageProps) {
     list = list.filter((s) => coachCoversSeason(coachSlug, s.seasonLabel));
   }
 
+  const currentSeason = getCurrentSeasonSnapshot();
+  const showCurrentSeason =
+    currentSeason && !seasons.some((s) => s.seasonLabel === currentSeason.seasonLabel);
+
   const eras = getAllEras();
   const coachFilterList = [...getAllCoaches()].sort((a, b) => a.name.localeCompare(b.name));
   const themeFacets = collectThemeFacetsForSeasons(seasons.map((s) => s.seasonLabel)).slice(0, 28);
@@ -178,6 +183,25 @@ export default async function SeasonsPage({ searchParams }: PageProps) {
       >
         <p>Table rows follow the same franchise team-year feed as season hub pages (cached together).</p>
       </DataCadenceNote>
+      {showCurrentSeason ? (
+        <SurfaceCard className="mb-6 flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+              Season in progress
+            </p>
+            <p className="mt-1 text-zinc-200">
+              {currentSeason.seasonLabel}: {currentSeason.wins}-{currentSeason.losses} through{" "}
+              {formatAsOf(currentSeason.asOf)}
+            </p>
+          </div>
+          <Link
+            href={`/seasons/${currentSeason.seasonLabel}`}
+            className="font-semibold text-emerald-400 hover:text-emerald-300"
+          >
+            Open the {currentSeason.seasonLabel} season
+          </Link>
+        </SurfaceCard>
+      ) : null}
       <nav
         aria-label="Season filters"
         className="mb-6 flex flex-col gap-3 rounded-2xl border border-zinc-800/85 bg-zinc-900/30 p-4 shadow-lg shadow-black/10 ring-1 ring-white/[0.03]"

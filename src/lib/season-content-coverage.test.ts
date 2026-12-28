@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatSeasonContentAuditReport,
+  getRequiredSeasonIds,
+  missingCurrentSeasonContent,
   missingDraftPickCoverage,
   missingRosterFallbackRows,
   missingSeasonStories,
@@ -39,6 +41,13 @@ describe("season content coverage", () => {
       missing,
       `Add all-time player snapshot seasons for: ${missing.join(", ")}`,
     ).toEqual([]);
+  });
+
+  it("does not require content for a season that has only just started", () => {
+    const openingNight = new Date("2031-10-22T12:00:00Z");
+    expect(getRequiredSeasonIds(openingNight)).not.toContain("2031-32");
+    expect(getRequiredSeasonIds(openingNight)).toContain("2030-31");
+    expect(missingCurrentSeasonContent(openingNight)).toContain("season story");
   });
 
   it("prints an audit report (used by npm run audit:seasons)", () => {

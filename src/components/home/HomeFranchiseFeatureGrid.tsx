@@ -1,10 +1,12 @@
 import { FeatureCard } from "@/components/FeatureCard";
+import { formatAsOf, getCurrentSeasonSnapshot } from "@/lib/current-season";
 import type { Longread } from "@/lib/longreads";
 import { getFranchiseSeasonsOrEmpty } from "@/lib/nba/queries";
 
 export async function HomeFranchiseFeatureGrid({ flagship }: { flagship: Longread | undefined }) {
   const seasons = await getFranchiseSeasonsOrEmpty();
   const latest = seasons[seasons.length - 1];
+  const current = getCurrentSeasonSnapshot();
 
   return (
     <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
@@ -91,7 +93,9 @@ export async function HomeFranchiseFeatureGrid({ flagship }: { flagship: Longrea
         accent="sky"
         title="Latest snapshot"
         description={
-          latest
+          current
+            ? `${current.seasonLabel} so far: ${current.wins}-${current.losses} through ${formatAsOf(current.asOf)}.`
+            : latest
             ? `Most recent season in the index: ${latest.seasonLabel} at ${latest.wins}-${latest.losses}${
                 latest.playoffWins + latest.playoffLosses > 0
                   ? `, playoffs ${latest.playoffWins}-${latest.playoffLosses}`
@@ -99,8 +103,8 @@ export async function HomeFranchiseFeatureGrid({ flagship }: { flagship: Longrea
               }.`
             : "Season aggregates are not available right now (NBA.com may be unreachable). Try again shortly."
         }
-        href="/seasons"
-        cta="View all seasons"
+        href={current ? `/seasons/${current.seasonLabel}` : "/seasons"}
+        cta={current ? "Open this season" : "View all seasons"}
       />
     </div>
   );
