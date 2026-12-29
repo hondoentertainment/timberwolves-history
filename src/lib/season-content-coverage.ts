@@ -2,7 +2,11 @@ import draftFile from "@/data/draft-picks-by-season.json";
 import playersFile from "@/data/all-time-players.json";
 import storiesFile from "@/data/season-stories.json";
 import txFile from "@/data/transactions-by-season.json";
-import { getWolvesSeasonIds } from "@/lib/nba/seasons";
+import {
+  currentNbaSeasonStartYear,
+  getWolvesSeasonIds,
+  seasonIdFromStartYear,
+} from "@/lib/nba/seasons";
 
 type StoriesMap = Record<string, { blurb?: string } | undefined>;
 type BySeasonMap = Record<string, unknown[] | undefined>;
@@ -29,10 +33,29 @@ export function getCanonicalSeasonIds(date = new Date()): string[] {
   return getWolvesSeasonIds(date);
 }
 
+/**
+ * Seasons whose static content must exist for the build to pass. The season being played is left
+ * out: otherwise the build breaks every October until someone writes that season's content.
+ */
+export function getRequiredSeasonIds(date = new Date()): string[] {
+  const current = seasonIdFromStartYear(currentNbaSeasonStartYear(date));
+  return getWolvesSeasonIds(date).filter((id) => id !== current);
+}
+
+/** Content the season being played still lacks, for the audit report. */
+export function missingCurrentSeasonContent(date = new Date()): string[] {
+  const current = seasonIdFromStartYear(currentNbaSeasonStartYear(date));
+  const missing: string[] = [];
+  if (!storiesMap()[current]?.blurb?.trim()) missing.push("season story");
+  if (!Object.prototype.hasOwnProperty.call(draftBySeason(), current)) missing.push("draft picks");
+  if (!seasonsWithRosterFallbackRows().includes(current)) missing.push("roster players");
+  return missing;
+}
+
 /** Seasons missing a non-empty editorial blurb in `season-stories.json`. */
 export function missingSeasonStories(date = new Date()): string[] {
   const stories = storiesMap();
-  return getWolvesSeasonIds(date).filter((id) => {
+  return getRequiredSeasonIds(date).filter((id) => {
     const row = stories[id];
     return typeof row?.blurb !== "string" || row.blurb.trim().length === 0;
   });
@@ -59,7 +82,7 @@ export function missingDraftPickRows(date = new Date()): string[] {
 
 export function missingDraftPickCoverage(date = new Date()): string[] {
   const map = draftBySeason();
-  return getWolvesSeasonIds(date).filter((id) => !Object.prototype.hasOwnProperty.call(map, id));
+  return getRequiredSeasonIds(date).filter((id) => !Object.prototype.hasOwnProperty.call(map, id));
 }
 
 export function seasonsWithRosterFallbackRows(): string[] {
@@ -74,7 +97,7 @@ export function seasonsWithRosterFallbackRows(): string[] {
 
 export function missingRosterFallbackRows(date = new Date()): string[] {
   const covered = new Set(seasonsWithRosterFallbackRows());
-  return getWolvesSeasonIds(date).filter((id) => !covered.has(id));
+  return getRequiredSeasonIds(date).filter((id) => !covered.has(id));
 }
 
 export function missingTransactionRows(date = new Date()): string[] {
@@ -114,6 +137,12 @@ export function formatSeasonContentAuditReport(date = new Date()): string {
   );
   lines.push(
     `Transactions JSON: ${seasonsWithTransactions().length} season(s) with rows; ${missingTransactionRows(date).length} season(s) without rows.`,
+  );
+  const currentGaps = missingCurrentSeasonContent(date);
+  lines.push(
+    currentGaps.length === 0
+      ? "Season in progress: OK."
+      : `Season in progress: still needs ${currentGaps.join(", ")} (does not fail the build).`,
   );
   const stray = strayStoryKeys(date);
   if (stray.length > 0) {

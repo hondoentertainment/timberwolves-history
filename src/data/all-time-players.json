@@ -1,5 +1,5 @@
 {
-  "attribution": "All-time Minnesota Timberwolves player snapshot built from Basketball-Reference played-game register (311 players through 2025-26), with NBA.com Stats player IDs/seasons where available. Older historical entries without a stable NBA Stats ID use deterministic fallback IDs for local profile routing.",
+  "attribution": "All-time Minnesota Timberwolves player snapshot built from Basketball-Reference played-game register (317 players through December 26, 2026), with NBA.com Stats player IDs/seasons where available. Older historical entries without a stable NBA Stats ID use deterministic fallback IDs for local profile routing.",
   "players": [
     {
       "playerId": 1630639,
@@ -92,14 +92,6 @@
       ]
     },
     {
-      "playerId": 900000115,
-      "name": "Andrés Guibert",
-      "seasons": [
-        "1993-94",
-        "1994-95"
-      ]
-    },
-    {
       "playerId": 900000157,
       "name": "Andrew Lang",
       "seasons": [
@@ -116,6 +108,14 @@
         "2017-18",
         "2018-19",
         "2019-20"
+      ]
+    },
+    {
+      "playerId": 900000115,
+      "name": "Andrés Guibert",
+      "seasons": [
+        "1993-94",
+        "1994-95"
       ]
     },
     {
@@ -149,7 +149,8 @@
         "2022-23",
         "2023-24",
         "2024-25",
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -227,7 +228,8 @@
       "playerId": 1630245,
       "name": "Ayo Dosunmu",
       "seasons": [
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -272,7 +274,8 @@
       "name": "Bones Hyland",
       "seasons": [
         "2024-25",
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -473,6 +476,13 @@
       ]
     },
     {
+      "playerId": 1642262,
+      "name": "Cody Williams",
+      "seasons": [
+        "2026-27"
+      ]
+    },
+    {
       "playerId": 202332,
       "name": "Cole Aldrich",
       "seasons": [
@@ -581,6 +591,13 @@
       ]
     },
     {
+      "playerId": 1545,
+      "name": "DeJuan Wheat",
+      "seasons": [
+        "1997-98"
+      ]
+    },
+    {
       "playerId": 1051,
       "name": "Dean Garrett",
       "seasons": [
@@ -589,13 +606,6 @@
         "1999-00",
         "2000-01",
         "2001-02"
-      ]
-    },
-    {
-      "playerId": 1545,
-      "name": "DeJuan Wheat",
-      "seasons": [
-        "1997-98"
       ]
     },
     {
@@ -634,7 +644,8 @@
       "name": "Donte DiVincenzo",
       "seasons": [
         "2024-25",
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -845,6 +856,13 @@
       ]
     },
     {
+      "playerId": 1642912,
+      "name": "Isaiah Evans",
+      "seasons": [
+        "2026-27"
+      ]
+    },
+    {
       "playerId": 900000235,
       "name": "Isaiah Rider",
       "seasons": [
@@ -878,7 +896,8 @@
         "2022-23",
         "2023-24",
         "2024-25",
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -962,7 +981,8 @@
       "name": "Jaylen Clark",
       "seasons": [
         "2024-25",
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -1031,7 +1051,8 @@
       "playerId": 1642866,
       "name": "Joan Beringer",
       "seasons": [
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -1067,10 +1088,24 @@
       ]
     },
     {
+      "playerId": 1641780,
+      "name": "Johni Broome",
+      "seasons": [
+        "2026-27"
+      ]
+    },
+    {
       "playerId": 1630548,
       "name": "Johnny Juzang",
       "seasons": [
         "2025-26"
+      ]
+    },
+    {
+      "playerId": 1630228,
+      "name": "Jonathan Kuminga",
+      "seasons": [
+        "2026-27"
       ]
     },
     {
@@ -1307,6 +1342,20 @@
       ]
     },
     {
+      "playerId": 1630163,
+      "name": "LaMelo Ball",
+      "seasons": [
+        "2026-27"
+      ]
+    },
+    {
+      "playerId": 111,
+      "name": "LaPhonso Ellis",
+      "seasons": [
+        "2000-01"
+      ]
+    },
+    {
       "playerId": 900000022,
       "name": "Lance Blanks",
       "seasons": [
@@ -1318,13 +1367,6 @@
       "name": "Lance Stephenson",
       "seasons": [
         "2016-17"
-      ]
-    },
-    {
-      "playerId": 111,
-      "name": "LaPhonso Ellis",
-      "seasons": [
-        "2000-01"
       ]
     },
     {
@@ -1789,6 +1831,13 @@
       ]
     },
     {
+      "playerId": 1628408,
+      "name": "P.J. Dozier",
+      "seasons": [
+        "2024-25"
+      ]
+    },
+    {
       "playerId": 900000078,
       "name": "Pat Durham",
       "seasons": [
@@ -1807,13 +1856,6 @@
       "name": "Paul Grant",
       "seasons": [
         "1998-99"
-      ]
-    },
-    {
-      "playerId": 1628408,
-      "name": "P.J. Dozier",
-      "seasons": [
-        "2024-25"
       ]
     },
     {
@@ -1965,7 +2007,8 @@
       "playerId": 1642911,
       "name": "Rocco Zikarsky",
       "seasons": [
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -2004,7 +2047,8 @@
         "2022-23",
         "2023-24",
         "2024-25",
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -2258,7 +2302,8 @@
       "name": "Terrence Shannon Jr.",
       "seasons": [
         "2024-25",
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     },
     {
@@ -2367,6 +2412,13 @@
       "name": "Trevor Winter",
       "seasons": [
         "1998-99"
+      ]
+    },
+    {
+      "playerId": 1626168,
+      "name": "Trey Lyles",
+      "seasons": [
+        "2026-27"
       ]
     },
     {
@@ -2494,7 +2546,8 @@
       "playerId": 1642389,
       "name": "Zyon Pullin",
       "seasons": [
-        "2025-26"
+        "2025-26",
+        "2026-27"
       ]
     }
   ]

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wolves History
 
-## Getting Started
+A reading-first archive of the Minnesota Timberwolves: every season since 1989-90, everyone who has played for the team, head coaches, eras, trades, longform stories and trivia. It is an independent fan project and is not affiliated with the NBA or the team.
 
-First, run the development server:
+Live site: https://timberwolves-history.vercel.app
+
+## What is in it
+
+| Section | Route |
+|---|---|
+| Season pages: record, playoffs, draft, trades, roster | `/seasons` |
+| Player and coach profiles, longest tenures | `/players`, `/players/leaders`, `/coaches` |
+| Record book and side-by-side comparisons | `/record-book`, `/compare/seasons`, `/compare/players` |
+| Eras, timeline, stories, guided explainers | `/eras`, `/timeline`, `/stories`, `/explore` |
+| Search, trivia, memes | `/search`, `/trivia`, `/memes` |
+| Where the data comes from | `/about-data` |
+
+## Run it
+
+Needs Node 22 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev      # http://localhost:3000
+npm run verify   # lint, types, tests, season audit and build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app needs no keys. These variables are optional:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+|---|---|
+| `NBA_LIVE_STATS=1` | Read team, roster and career stats from NBA.com, with the JSON snapshots as the fallback |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for the sitemap, feed and share cards |
+| `NEXT_PUBLIC_CORRECTIONS_EMAIL` | Address behind "Suggest a correction" |
+| `CRON_SECRET` | Protects the daily cache refresh at `/api/cron/rebuild` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Updating the archive
 
-## Learn More
+Everything editorial is JSON in `src/data/`. Completed seasons live in `franchise-seasons.json`. The season being played lives in `current-season.json` with an as-of date, and stays out of the record book until it ends.
 
-To learn more about Next.js, take a look at the following resources:
+`npm run audit:seasons` lists missing content. A completed season with a gap fails the build; a season in progress only gets a note. The yearly steps are in `.cursor/skills/season-content-audit/SKILL.md`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The roadmap and editorial rules are in [cursor.md](cursor.md).

@@ -45,6 +45,50 @@
         "dateLabel": "Deadline period",
         "summary": "Deadline reshuffle around the Edwards–Towns core brought in steadier guard play and reset the late-season rotation as the team pursued playoff seeding in a crowded West."
       }
+    ],
+    "2025-26": [
+      {
+        "kind": "trade",
+        "dateLabel": "July 6, 2025",
+        "summary": "Joined a seven-team trade that sent Rasheer Fleming’s rights to Phoenix and brought in Rocco Zikarsky. Nickeil Alexander-Walker went to Atlanta."
+      },
+      {
+        "kind": "signing",
+        "dateLabel": "July 14–15, 2025",
+        "summary": "Re-signed Naz Reid and Julius Randle to multi-year deals."
+      },
+      {
+        "kind": "trade",
+        "dateLabel": "February 3, 2026",
+        "summary": "Sent Mike Conley to Chicago and swapped 2026 first-round picks with Detroit in a three-team trade. Conley re-signed with Minnesota two weeks later."
+      },
+      {
+        "kind": "trade",
+        "dateLabel": "February 5, 2026",
+        "summary": "Traded Rob Dillingham, Leonard Miller and second-round picks to Chicago for Ayo Dosunmu and Julian Phillips."
+      }
+    ],
+    "2026-27": [
+      {
+        "kind": "trade",
+        "dateLabel": "July 10, 2026",
+        "summary": "Acquired LaMelo Ball and Josh Green from Charlotte and the rights to Isaiah Evans from Brooklyn in a four-team trade. Naz Reid, Matteo Spagnolo’s rights and future picks went to Charlotte; Julius Randle and Joshua Jefferson’s rights went to Brooklyn."
+      },
+      {
+        "kind": "signing",
+        "dateLabel": "July 2026",
+        "summary": "Re-signed Bones Hyland, Ayo Dosunmu and Jaylen Clark, and signed Trey Lyles."
+      },
+      {
+        "kind": "trade",
+        "dateLabel": "August 29, 2026",
+        "summary": "Traded Josh Green and cash to Utah for Cody Williams and John Konchar. Konchar was waived the same day."
+      },
+      {
+        "kind": "signing",
+        "dateLabel": "September 3, 2026",
+        "summary": "Signed Jonathan Kuminga to a multi-year contract."
+      }
     ]
   }
 }

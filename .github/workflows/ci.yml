@@ -32,7 +32,5 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
-      # npm ci fails on Linux when the lockfile omits nested optional deps
-      # (e.g. @rolldown/binding-wasm32-wasi → @emnapi/*) that Windows npm omits; npm install resolves them on the runner.
-      - run: npm install --no-audit --no-fund
+      - run: npm ci
       - run: npm run ci

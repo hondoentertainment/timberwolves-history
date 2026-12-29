@@ -35,5 +35,5 @@
   { "seasonLabel": "2022-23", "wins": 42, "losses": 40, "winPct": 0.512, "playoffWins": 1, "playoffLosses": 4, "confRank": 8, "divRank": 2 },
   { "seasonLabel": "2023-24", "wins": 56, "losses": 26, "winPct": 0.683, "playoffWins": 9, "playoffLosses": 7, "confRank": 3, "divRank": 3 },
   { "seasonLabel": "2024-25", "wins": 49, "losses": 33, "winPct": 0.598, "playoffWins": 9, "playoffLosses": 6, "confRank": 6, "divRank": 3 },
-  { "seasonLabel": "2025-26", "wins": 49, "losses": 33, "winPct": 0.598, "playoffWins": 0, "playoffLosses": 0, "confRank": 6, "divRank": 3 }
+  { "seasonLabel": "2025-26", "wins": 49, "losses": 33, "winPct": 0.598, "playoffWins": 6, "playoffLosses": 6, "confRank": 6, "divRank": 3 }
 ]

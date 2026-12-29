@@ -10,6 +10,7 @@ import {
 import { SurfaceCard, premiumLinkFocus } from "@/components/PremiumUX";
 import { StatTable } from "@/components/StatTable";
 import { coachNamesForSeason } from "@/lib/coaches";
+import { formatAsOf, getCurrentSeasonSnapshot } from "@/lib/current-season";
 import { getDraftPicksForSeason } from "@/lib/draft-picks";
 import { getFallbackAllTimeWolvesPlayers } from "@/lib/nba/players-index";
 import { formatPlayoffNarrative } from "@/lib/playoff-summary";
@@ -83,6 +84,8 @@ export default async function SeasonDetailPage({ params }: PageProps) {
     fetchTeamRoster(valid).catch(() => null),
   ]);
   const summary = franchiseRows.find((r) => r.seasonLabel === valid);
+  const snapshot = getCurrentSeasonSnapshot();
+  const inProgress = !summary && snapshot?.seasonLabel === valid ? snapshot : null;
   const liveRoster = rosterJson
     ? parseRoster(rosterJson, valid).sort((a, b) => a.name.localeCompare(b.name))
     : [];
@@ -115,6 +118,24 @@ export default async function SeasonDetailPage({ params }: PageProps) {
         <span className="text-zinc-500"> · Source: NBA.com team year-over-year stats.</span>
       </p>
       <p className="text-zinc-300">{playoffLine}</p>
+    </div>
+  ) : inProgress ? (
+    <div className="space-y-2">
+      <p>
+        <span className="text-zinc-300">Record through {formatAsOf(inProgress.asOf)}: </span>
+        <span className="font-medium text-white">
+          {inProgress.wins}-{inProgress.losses}
+        </span>
+      </p>
+      <p className="text-zinc-400">{inProgress.note}</p>
+      <p className="text-sm text-zinc-500">
+        Source:{" "}
+        {inProgress.sources.map((s) => (
+          <a key={s.url} href={s.url} className="text-emerald-400 hover:text-emerald-300">
+            {s.label}
+          </a>
+        ))}
+      </p>
     </div>
   ) : (
     <p className="text-zinc-400">
@@ -187,7 +208,7 @@ export default async function SeasonDetailPage({ params }: PageProps) {
       <div className="flex flex-wrap gap-4 text-sm text-zinc-400">
         <span>
           <span className="text-zinc-500">Conference rank: </span>
-          {summary?.confRank ?? "—"}
+          {summary?.confRank ?? inProgress?.confRank ?? "—"}
         </span>
         <span>
           <span className="text-zinc-500">Division rank: </span>
