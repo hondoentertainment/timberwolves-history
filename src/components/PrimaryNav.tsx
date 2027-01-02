@@ -9,6 +9,7 @@ const nav = [
   { href: "/start-here", label: "Start Here", priority: "primary" },
   { href: "/browse", label: "Browse", priority: "primary" },
   { href: "/seasons", label: "Seasons", priority: "primary" },
+  { href: "/games", label: "Games", priority: "primary" },
   { href: "/players", label: "Players", priority: "primary" },
   { href: "/eras", label: "Eras", priority: "primary" },
   { href: "/stories", label: "Stories", priority: "primary" },

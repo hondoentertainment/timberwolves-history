@@ -6,6 +6,7 @@ import { HomeFranchiseFeatureGrid } from "@/components/home/HomeFranchiseFeature
 import { HomeMemesBand } from "@/components/home/HomeMemesBand";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader, SurfaceCard, premiumLinkFocus } from "@/components/PremiumUX";
+import { OnThisDay } from "@/components/games/OnThisDay";
 import { ThisWeekInWolvesHistory } from "@/components/ThisWeekInWolvesHistory";
 import { getFeaturedJourneys } from "@/lib/journeys";
 import { getLongreadBySlug } from "@/lib/longreads";
@@ -40,6 +41,7 @@ export default function HomePage() {
         }
       />
       <div className="mb-12 sm:mb-14">
+        <OnThisDay />
         <ThisWeekInWolvesHistory />
       </div>
       <section className="mb-12 sm:mb-14" aria-labelledby="home-journeys">

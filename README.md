@@ -9,6 +9,7 @@ Live site: https://timberwolves-history.vercel.app
 | Section | Route |
 |---|---|
 | Season pages: record, playoffs, draft, trades, roster | `/seasons` |
+| Every game since 1989, with filters, streaks and a replay of each season | `/games`, `/seasons/2003-04#games` |
 | Player and coach profiles, longest tenures | `/players`, `/players/leaders`, `/coaches` |
 | Record book and side-by-side comparisons | `/record-book`, `/compare/seasons`, `/compare/players` |
 | Eras, timeline, stories, guided explainers | `/eras`, `/timeline`, `/stories`, `/explore` |
@@ -37,6 +38,8 @@ The app needs no keys. These variables are optional:
 ## Updating the archive
 
 Everything editorial is JSON in `src/data/`. Completed seasons live in `franchise-seasons.json`. The season being played lives in `current-season.json` with an as-of date, and stays out of the record book until it ends.
+
+Every game is in `games.json`. The **Update games** GitHub Action runs `scripts/update-games.mjs` each morning from October through June, which adds the latest scores and brings `current-season.json` up to date. A test checks that the games add up to the official record of every finished season. When a season ends, add its row to `franchise-seasons.json`.
 
 `npm run audit:seasons` lists missing content. A completed season with a gap fails the build; a season in progress only gets a note. The yearly steps are in `.cursor/skills/season-content-audit/SKILL.md`.
 

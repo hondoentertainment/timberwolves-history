@@ -1,0 +1,35 @@
+name: Update games
+
+# Every morning from October through June, after the overnight results are published.
+on:
+  schedule:
+    - cron: "15 13 * 1-6,10-12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-games
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: node scripts/update-games.mjs
+      - run: npm ci
+      - run: npx vitest run src/lib/games.test.ts src/lib/current-season.test.ts
+      - name: Save what changed
+        run: |
+          git add src/data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update games to $(date -u +%F)"
+          git pull --rebase
+          git push

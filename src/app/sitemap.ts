@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/compare/seasons",
     "/compare/players",
     "/seasons",
+    "/games",
     "/players",
     "/coaches",
     "/eras",

@@ -51,6 +51,12 @@ export function DataTransparencyPage({
           <h2 className="text-xl font-semibold text-white">Static JSON (editorial / register)</h2>
           <ul className="mt-2 list-disc space-y-2 ps-5 text-sm text-zinc-400">
             <li>
+              <code className="text-zinc-300">src/data/games.json</code> — every game and score.
+              FiveThirtyEight’s NBA Elo file through 2001-02 and SportsDataverse since (both CC BY
+              4.0), updated each morning in season and checked against every season’s official
+              record. Overtimes are known from 2002-03 on.
+            </li>
+            <li>
               <code className="text-zinc-300">src/data/wolves-coaches.json</code> — head coach
               register and optional bios.
             </li>

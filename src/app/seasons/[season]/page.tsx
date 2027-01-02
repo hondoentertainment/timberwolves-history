@@ -9,8 +9,10 @@ import {
 } from "@/components/profile";
 import { SurfaceCard, premiumLinkFocus } from "@/components/PremiumUX";
 import { StatTable } from "@/components/StatTable";
+import { SeasonReplay } from "@/components/games/SeasonReplay";
 import { coachNamesForSeason } from "@/lib/coaches";
 import { formatAsOf, getCurrentSeasonSnapshot } from "@/lib/current-season";
+import { GAME_SEASONS, gamesForSeason, seasonPath } from "@/lib/games";
 import { getDraftPicksForSeason } from "@/lib/draft-picks";
 import { getFallbackAllTimeWolvesPlayers } from "@/lib/nba/players-index";
 import { formatPlayoffNarrative } from "@/lib/playoff-summary";
@@ -165,7 +167,10 @@ export default async function SeasonDetailPage({ params }: PageProps) {
     d.note && d.note.length ? d.note : "—",
   ]);
 
+  const games = gamesForSeason(valid);
+
   const pageNavItems = [
+    games.length ? { href: "#games", label: "Game by game" } : null,
     story ? { href: "#story", label: "Story" } : null,
     { href: "#draft", label: "Draft" },
     { href: transactions.length ? "#transactions" : "#curated-transactions", label: "Transactions" },
@@ -196,6 +201,20 @@ export default async function SeasonDetailPage({ params }: PageProps) {
           </Link>
         </div>
       </SurfaceCard>
+      {games.length ? (
+        <ProfileSection
+          id="games"
+          title="Game by game"
+          description="Replay the season one result at a time, or set it beside another year."
+        >
+          <SeasonReplay
+            key={valid}
+            season={valid}
+            games={games}
+            paths={Object.fromEntries(GAME_SEASONS.map((s) => [s, seasonPath(s)]))}
+          />
+        </ProfileSection>
+      ) : null}
       {story ? (
         <SeasonStoryBlurb
           blurb={story.blurb}
