@@ -2,6 +2,16 @@
   "attribution": "Substantive site and content updates. Routine dependency bumps are omitted.",
   "entries": [
     {
+      "date": "2027-01-02",
+      "title": "Every game since 1989",
+      "items": [
+        "A new Games page lists every Timberwolves game since November 3, 1989, with filters, streaks and the record against each team.",
+        "Season pages can be replayed game by game and set beside any other season.",
+        "The home page shows Wolves games played on today's date.",
+        "Scores and the current record update every morning in season."
+      ]
+    },
+    {
       "date": "2026-12-28",
       "title": "2026-27 season, 2025-26 results and timeline corrections",
       "items": [

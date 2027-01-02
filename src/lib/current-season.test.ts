@@ -7,11 +7,13 @@ import { formatAsOf, getCurrentSeasonSnapshot } from "./current-season";
 
 describe("getCurrentSeasonSnapshot", () => {
   it("returns the snapshot during its own season", () => {
-    expect(getCurrentSeasonSnapshot(new Date("2026-12-28T12:00:00Z"))?.seasonLabel).toBe("2026-27");
+    expect(getCurrentSeasonSnapshot(new Date(`${snapshot.asOf}T12:00:00Z`))?.seasonLabel).toBe(
+      snapshot.seasonLabel,
+    );
   });
 
   it("drops the snapshot once the next season starts", () => {
-    expect(getCurrentSeasonSnapshot(new Date("2027-10-20T12:00:00Z"))).toBeNull();
+    expect(getCurrentSeasonSnapshot(new Date(`${Number(snapshot.seasonLabel.slice(0, 4)) + 1}-10-25T12:00:00Z`))).toBeNull();
   });
 
   it("keeps the in-progress season out of the completed-season table", () => {
